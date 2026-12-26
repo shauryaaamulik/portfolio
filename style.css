@@ -80,3 +80,13 @@ h1 .outline{-webkit-text-stroke-color:#6b45e0}
 #resume{background:#e4dcff}.paper{box-shadow:12px 12px 0 var(--coral)}
 footer a{color:var(--sun)}
 #github .btn{border-color:#fff}
+
+/* Keep the three resume projects at equal prominence. */
+.cards{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.card .art-box{background-color:var(--tone)}
+.card:nth-child(1){--tone:var(--mint)}
+.card:nth-child(2){--tone:var(--coral)}
+.card:nth-child(3){--tone:var(--sun)}
+.card .links{flex-wrap:wrap}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}

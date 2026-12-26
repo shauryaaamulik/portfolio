@@ -24,33 +24,6 @@ document.querySelectorAll('.filters button').forEach(button => button.addEventLi
   document.querySelectorAll('.card').forEach(c => { c.hidden = f !== 'all' && !c.dataset.cat.split(' ').includes(f); });
 }));
 
-// Replace the built-in repo list with the live one from GitHub. If that fails, the built-in list stays.
-fetch('https://api.github.com/users/shauryaaamulik/repos?per_page=100&sort=pushed')
-  .then(r => r.ok ? r.json() : Promise.reject(r.status))
-  .then(repos => {
-    if (!repos.length) return;
-    const list = $('#repos');
-    const known = new Map([...list.querySelectorAll('a')].map(a => [a.querySelector('b').textContent, a.querySelector('span').textContent]));
-    const el = (tag, text) => { const node = document.createElement(tag); node.textContent = text; return node; };
-    const items = repos.map(repo => {
-      const li = el('li', ''), a = el('a', '');
-      a.href = repo.html_url; a.target = '_blank'; a.rel = 'noopener';
-      const about = repo.description || known.get(repo.name) || (repo.fork ? 'Fork' : '');
-      a.append(el('b', repo.name), el('span', about), el('em', repo.language || ''), el('i', '↗'));
-      li.append(a); return li;
-    });
-    items.slice(8).forEach(li => { li.hidden = true; });
-    list.replaceChildren(...items);
-    $('#repo-note').textContent = repos.length + ' public repositories, most recently updated first.';
-    if (items.length > 8) {
-      const more = el('button', 'Show all ' + items.length);
-      more.className = 'btn';
-      more.addEventListener('click', () => { items.forEach(li => { li.hidden = false; }); more.remove(); });
-      list.after(more);
-    }
-  })
-  .catch(() => {});
-
 // Rotating wireframe torus knot.
 const canvas = $('#knot'), ctx = canvas.getContext('2d');
 function draw(time) {

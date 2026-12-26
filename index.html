@@ -15,7 +15,7 @@
 <div id="loader" aria-hidden="true">initializing… <span>0%</span></div>
 <header class="top"><a class="brand" href="#home">Shaurya Mulik<i></i></a>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav"><a href="#about">Overview</a><a href="#projects">Projects</a><a href="#collabspace">CollabSpace</a><a href="#github">GitHub</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
+<nav id="nav"><a href="#about">Overview</a><a href="#projects">Projects</a><a href="#resume">Resume</a><a href="#contact">Contact</a></nav>
 <a class="btn solid small" href="#projects">View projects</a></header>
 <main>
 <section id="home" class="hero">
@@ -39,20 +39,69 @@
 <li><b>06</b><h3>Community</h3><p>Led contests for VJTI's CP Club and helped coordinate Technovanza events.</p></li>
 </ol></section>
 
-<section id="projects"><header class="head"><p class="label"><b>02</b> Tracks</p><h2>Selected projects</h2><p class="sub">CollabSpace has its own section below.</p></header>
-<div class="filters" role="group" aria-label="Filter projects"><button aria-pressed="true" data-f="all">All</button><button aria-pressed="false" data-f="web">Web</button><button aria-pressed="false" data-f="ml">Machine learning</button><button aria-pressed="false" data-f="vision">Vision and AI</button></div>
-<div class="cards"><article class="card" data-cat="ml"><div class="art-box"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 104h94M22 104V74h14v30M46 104V58h14v46M70 104V42h14v62M94 104V20h14v84M20 58L52 40l24-12 28-18"/></svg><span>01</span></div><div class="card-body"><p class="label">Machine learning</p><h3>Telco Churn Prediction</h3><p>Spots telecom customers who are likely to leave. I tuned an XGBoost model with Optuna, weighted it for class imbalance and reached 0.914 recall on churners at a 0.3 threshold. It runs live on Azure behind a FastAPI API and a Gradio form anyone can use.</p><ul class="tags"><li>Python</li><li>XGBoost</li><li>FastAPI</li><li>Docker</li><li>Azure</li></ul><div class="links"><a class="" href="https://github.com/shauryaaamulik/ML-Churn-model-TelecomBasedData" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a><a class="" href="https://telecom-churn-predictor.orangefield-4ebca544.eastasia.azurecontainerapps.io/ui/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a></div></div></article><article class="card" data-cat="vision"><div class="art-box"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="38"/><ellipse cx="60" cy="60" rx="56" ry="18" transform="rotate(-24 60 60)"/><path d="M22 60h76M60 22c-22 20-22 56 0 76M60 22c22 20 22 56 0 76"/></svg><span>02</span></div><div class="card-body"><p class="label">Computer vision · Team</p><h3>Satellite IR Colorization</h3><p>Turns blurry, grey thermal satellite images into sharper colour ones. Our team entry for Bharatiya Antariksh Hackathon 2026 takes Landsat 9 imagery from 200 m to 100 m with a compact SRResNet, then colorizes it with Pix2Pix. Large scenes are processed tile by tile to save memory.</p><ul class="tags"><li>PyTorch</li><li>SRResNet</li><li>Pix2Pix</li></ul><div class="links"><a class="" href="https://github.com/shauryaaamulik/IR-colorization-BAH2026" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></div></div></article><article class="card" data-cat="web"><div class="art-box"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M12 104V54l30 18V54l30 18V54l30 18V20h10v84zM26 90h10M52 90h10M78 90h10"/></svg><span>03</span></div><div class="card-body"><p class="label">Full stack · In progress</p><h3>ForgeOps</h3><p>Helps a small factory track work orders, stock and machines in one place. Stock reservation is transactional, so material is never allocated twice, and a simulator streams live machine data for OEE analytics. The foundation is built, with charts and reports still to come.</p><ul class="tags"><li>TypeScript</li><li>Express</li><li>MongoDB</li><li>React</li><li>Socket.IO</li></ul><div class="links"><a class="" href="https://github.com/shauryaaamulik/ForgeOPS" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></div></div></article><article class="card" data-cat="web vision"><div class="art-box"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M18 20h84v80H18zM28 30h64v60H28zM28 82l20-24 14 16 12-12 18 20"/><circle cx="74" cy="46" r="8"/></svg><span>04</span></div><div class="card-body"><p class="label">Web app · AI</p><h3>ArtLens</h3><p>Point your phone at an artwork and hear its story. ArtLens uses the Gemini API to identify the piece and answer questions, offers curated stories in English, Hindi and Marathi, and reads them aloud.</p><ul class="tags"><li>JavaScript</li><li>Vite</li><li>Gemini API</li><li>CLIP</li></ul><div class="links"><a class="" href="https://github.com/shauryaaamulik/artless" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></div></div></article></div></section>
+<section id="projects">
+  <header class="head">
+    <p class="label"><b>02</b> Projects</p>
+    <h2>Selected projects</h2>
+    <p class="sub">Three projects from my resume across full-stack development and machine learning.</p>
+  </header>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button aria-pressed="true" data-f="all">All</button>
+    <button aria-pressed="false" data-f="web">Web</button>
+    <button aria-pressed="false" data-f="ml">Machine learning</button>
+    <button aria-pressed="false" data-f="vision">Computer vision</button>
+  </div>
+  <div class="cards">
+    <article class="card" data-cat="web">
+      <div class="art-box">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M12 22h96v76H12zM12 36h96M35 36v62M46 49h48v12H46zM46 70h48v17H46z"/><circle cx="20" cy="29" r="2"/><circle cx="28" cy="29" r="2"/></svg>
+        <span>01</span>
+      </div>
+      <div class="card-body">
+        <p class="label">Full stack · Collaboration</p>
+        <h3>CollabSpace</h3>
+        <p>A real-time workspace for documents, spreadsheets, Kanban boards and chat. Yjs and WebSockets enable concurrent editing and offline resync, with a Go backend and PostgreSQL persistence.</p>
+        <ul class="tags"><li>Go</li><li>Next.js</li><li>PostgreSQL</li><li>Yjs</li><li>Azure</li><li>Terraform</li></ul>
+        <div class="links">
+          <a href="https://github.com/shauryaaamulik/CollabSpace" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+          <a href="https://witty-plant-0a7e31500.3.azurestaticapps.net" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+    <article class="card" data-cat="vision ml">
+      <div class="art-box">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="38"/><ellipse cx="60" cy="60" rx="56" ry="18" transform="rotate(-24 60 60)"/><path d="M22 60h76M60 22c-22 20-22 56 0 76M60 22c22 20 22 56 0 76"/></svg>
+        <span>02</span>
+      </div>
+      <div class="card-body">
+        <p class="label">Computer vision · Team</p>
+        <h3>Satellite IR Colorization</h3>
+        <p>Our team project sharpens Landsat 9 thermal imagery from 200 m to 100 m with SRResNet and colorizes it with Pix2Pix. Large scenes are processed tile by tile to save memory.</p>
+        <ul class="tags"><li>PyTorch</li><li>SRResNet</li><li>Pix2Pix</li></ul>
+        <div class="links"><a href="https://github.com/shauryaaamulik/IR-colorization-BAH2026" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </article>
+    <article class="card" data-cat="ml">
+      <div class="art-box">
+        <svg viewBox="0 0 120 120" aria-hidden="true"><path d="M14 104h94M22 104V74h14v30M46 104V58h14v46M70 104V42h14v62M94 104V20h14v84M20 58L52 40l24-12 28-18"/></svg>
+        <span>03</span>
+      </div>
+      <div class="card-body">
+        <p class="label">Machine learning</p>
+        <h3>Telco Churn Prediction</h3>
+        <p>An XGBoost pipeline tuned with Optuna reached 0.914 recall on churners at a 0.3 threshold. The deployed app serves predictions through FastAPI and a Gradio interface.</p>
+        <ul class="tags"><li>Python</li><li>XGBoost</li><li>FastAPI</li><li>Docker</li><li>Azure</li></ul>
+        <div class="links">
+          <a href="https://github.com/shauryaaamulik/ML-Churn-model-TelecomBasedData" target="_blank" rel="noopener">Code <span aria-hidden="true">↗</span></a>
+          <a href="https://telecom-churn-predictor.orangefield-4ebca544.eastasia.azurecontainerapps.io/ui/" target="_blank" rel="noopener">Live demo <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="actions"><a class="btn" href="https://github.com/shauryaaamulik" target="_blank" rel="noopener">GitHub profile ↗</a></div>
+</section>
 
-<section id="collabspace" class="blue"><header class="head"><p class="label"><b>03</b> Featured</p><h2>CollabSpace</h2><p class="sub">Teams usually juggle separate apps for documents, sheets, tasks and chat. CollabSpace puts them in one workspace where everyone edits together, and offline changes sync on reconnect.</p></header>
-<ul class="feat"><li><b>01</b><h4>Documents</h4><p>Rich text with tables, images, find and replace, and Word or PDF export.</p></li><li><b>02</b><h4>Sheets</h4><p>Formulas, formatting, paste and CSV export on a shared grid.</p></li><li><b>03</b><h4>Kanban boards</h4><p>Drag-and-drop task boards for the whole team.</p></li><li><b>04</b><h4>Whiteboard</h4><p>Pen, shapes, arrows and text, with PNG export.</p></li><li><b>05</b><h4>Channel chat</h4><p>Message history with @mention highlighting.</p></li><li><b>06</b><h4>History and roles</h4><p>Comments, version restore, and owner, editor and viewer access.</p></li></ul>
-<div class="stack"><div><p class="label">How an edit travels</p><ol class="flow"><li>You type</li><li>Yjs makes an update</li><li>Go server saves it</li><li>Teammates merge it</li></ol></div>
-<div><ul class="tags"><li>Go</li><li>Next.js</li><li>PostgreSQL</li><li>Yjs</li><li>WebSockets</li><li>Azure</li><li>Terraform</li></ul><div class="actions"><a class="btn solid" href="https://witty-plant-0a7e31500.3.azurestaticapps.net" target="_blank" rel="noopener">Open live demo <span aria-hidden="true">↗</span></a><a class="btn" href="https://github.com/shauryaaamulik/CollabSpace" target="_blank" rel="noopener">View code <span aria-hidden="true">↗</span></a></div></div></div></section>
-
-<section id="github"><header class="head"><p class="label"><b>04</b> Repositories</p><h2>On GitHub</h2><p class="sub"><span id="repo-note">Featured repositories from my profile.</span></p></header>
-<ul class="repos" id="repos"><li><a href="https://github.com/shauryaaamulik/CollabSpace" target="_blank" rel="noopener"><b>CollabSpace</b><span>Real-time collaborative workspace</span><em>TypeScript</em><i aria-hidden="true">↗</i></a></li><li><a href="https://github.com/shauryaaamulik/ML-Churn-model-TelecomBasedData" target="_blank" rel="noopener"><b>ML-Churn-model-TelecomBasedData</b><span>Telecom customer churn prediction</span><em>Jupyter Notebook</em><i aria-hidden="true">↗</i></a></li><li><a href="https://github.com/shauryaaamulik/ForgeOPS" target="_blank" rel="noopener"><b>ForgeOPS</b><span>Manufacturing execution platform</span><em>TypeScript</em><i aria-hidden="true">↗</i></a></li><li><a href="https://github.com/shauryaaamulik/artless" target="_blank" rel="noopener"><b>artless</b><span>ArtLens museum companion</span><em>JavaScript</em><i aria-hidden="true">↗</i></a></li><li><a href="https://github.com/shauryaaamulik/IR-colorization-BAH2026" target="_blank" rel="noopener"><b>IR-colorization-BAH2026</b><span>Thermal satellite image colorization (team fork)</span><em>Python</em><i aria-hidden="true">↗</i></a></li><li><a href="https://github.com/shauryaaamulik/astropy" target="_blank" rel="noopener"><b>astropy</b><span>Fork of the Astropy core library</span><em>Python</em><i aria-hidden="true">↗</i></a></li></ul>
-<div class="actions"><a class="btn" href="https://github.com/shauryaaamulik" target="_blank" rel="noopener">Full GitHub profile <span aria-hidden="true">↗</span></a></div></section>
-
-<section id="resume"><header class="head"><p class="label"><b>05</b> Resume</p><h2>Experience on one page</h2></header>
+<section id="resume"><header class="head"><p class="label"><b>03</b> Resume</p><h2>Experience on one page</h2></header>
 <div class="resume-grid"><div>
 <dl><dt>Education</dt><dd>B.Tech in Production Engineering, Minor in AI &amp; ML<br>VJTI, Mumbai · CGPA 8.0/10</dd>
 <dt>Languages</dt><dd>C++, Python, Go, JavaScript, TypeScript, SQL, HTML, CSS</dd>
@@ -63,7 +112,7 @@
 <div class="actions"><a class="btn solid" href="resume.pdf" download="Shaurya-Mulik-Resume.pdf">Download resume <span aria-hidden="true">↓</span></a></div></div>
 <a class="paper" href="resume.pdf" download="Shaurya-Mulik-Resume.pdf"><img src="resume-preview.png" alt="Preview of Shaurya Mulik's one-page resume. Select to download the PDF."></a></div></section>
 
-<section id="contact" class="blue contact"><header class="head"><p class="label"><b>06</b> Contact</p><h2>Let's build something</h2></header>
+<section id="contact" class="blue contact"><header class="head"><p class="label"><b>04</b> Contact</p><h2>Let's build something</h2></header>
 <p class="mail">shauryamulik@gmail.com</p>
 <div class="actions"><a class="btn solid" href="mailto:shauryamulik@gmail.com">Email me</a><a class="btn" href="https://www.linkedin.com/in/shaurya-mulik-03a962361" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a><a class="btn" href="https://github.com/shauryaaamulik" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><a class="btn" href="https://codolio.com/profile/mulieeee" target="_blank" rel="noopener">Codolio <span aria-hidden="true">↗</span></a><a class="btn" href="https://codeforces.com/profile/shauryamulik" target="_blank" rel="noopener">Codeforces <span aria-hidden="true">↗</span></a></div></section>
 </main>
