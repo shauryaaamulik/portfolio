@@ -1,81 +1,78 @@
-const menuButton = document.querySelector('.menu-toggle');
-const navigation = document.querySelector('#main-nav');
-menuButton.addEventListener('click', () => {
-  const open = navigation.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(open));
-});
-navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  navigation.classList.remove('open');
-  menuButton.setAttribute('aria-expanded', 'false');
+const $ = s => document.querySelector(s);
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Short intro counter, skipped for reduced motion.
+if (!calm) {
+  const root = document.documentElement, out = $('#loader span');
+  root.classList.add('js-loading');
+  let n = 0;
+  const timer = setInterval(() => {
+    n = Math.min(100, n + 9);
+    out.textContent = n + '%';
+    if (n === 100) { clearInterval(timer); root.classList.remove('js-loading'); }
+  }, 60);
+}
+
+const menu = $('#menu'), nav = $('#nav');
+const setMenu = open => { nav.classList.toggle('open', open); menu.setAttribute('aria-expanded', String(open)); };
+menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+
+document.querySelectorAll('.filters button').forEach(button => button.addEventListener('click', () => {
+  document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+  const f = button.dataset.f;
+  document.querySelectorAll('.card').forEach(c => { c.hidden = f !== 'all' && !c.dataset.cat.split(' ').includes(f); });
 }));
 
-// Project a parametric torus knot onto the canvas.
-const canvas = document.querySelector('#orb');
-const context = canvas.getContext('2d');
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let width = 0, height = 0, frame = 0, visible = true;
-function resizeCanvas() {
-  const rect = canvas.getBoundingClientRect();
-  width = rect.width; height = rect.height;
-  const ratio = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.round(width * ratio);
-  canvas.height = Math.round(height * ratio);
-  context.setTransform(ratio, 0, 0, ratio, 0, 0);
-  draw(0);
-}
-function point(t, v, angle) {
-  const r = 1.55 + .48 * Math.cos(3 * t);
-  const x = r * Math.cos(2 * t), y = r * Math.sin(2 * t), z = .48 * Math.sin(3 * t);
-  const dt = .001;
-  const rr = 1.55 + .48 * Math.cos(3 * (t + dt));
-  const tx = rr * Math.cos(2 * (t + dt)) - x;
-  const ty = rr * Math.sin(2 * (t + dt)) - y;
-  const len = Math.hypot(tx, ty) || 1;
-  const nx = -ty / len, ny = tx / len;
-  const radius = .34;
-  let px = x + radius * Math.cos(v) * nx;
-  let py = y + radius * Math.cos(v) * ny;
-  let pz = z + radius * Math.sin(v);
-  const a = px * Math.cos(angle) + pz * Math.sin(angle);
-  pz = -px * Math.sin(angle) + pz * Math.cos(angle);
-  px = a;
-  const tilt = .47;
-  const b = py * Math.cos(tilt) - pz * Math.sin(tilt);
-  pz = py * Math.sin(tilt) + pz * Math.cos(tilt);
-  const scale = Math.min(width, height) / 5.7;
-  const perspective = 5.8 / (5.8 + pz);
-  return [width / 2 + px * scale * perspective, height / 2 + b * scale * perspective, pz];
-}
-function draw(time) {
-  if (!width || !height) return;
-  context.clearRect(0, 0, width, height);
-  const angle = .18 + Math.sin(time * .00022) * .28;
-  const segments = [];
-  const count = 260, rings = 12;
-  function segment(a, b) { segments.push([a, b, (a[2] + b[2]) / 2]); }
-  for (let i = 0; i < count; i++) {
-    const t = i / count * Math.PI * 2, next = (i + 1) / count * Math.PI * 2;
-    for (let j = 0; j < rings; j++) {
-      const v = j / rings * Math.PI * 2;
-      const p = point(t, v, angle);
-      segment(p, point(next, v, angle));
-      if (i % 3 === 0) segment(p, point(t, (j + 1) / rings * Math.PI * 2, angle));
+// Replace the built-in repo list with the live one from GitHub. If that fails, the built-in list stays.
+fetch('https://api.github.com/users/shauryaaamulik/repos?per_page=100&sort=pushed')
+  .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  .then(repos => {
+    if (!repos.length) return;
+    const list = $('#repos');
+    const known = new Map([...list.querySelectorAll('a')].map(a => [a.querySelector('b').textContent, a.querySelector('span').textContent]));
+    const el = (tag, text) => { const node = document.createElement(tag); node.textContent = text; return node; };
+    const items = repos.map(repo => {
+      const li = el('li', ''), a = el('a', '');
+      a.href = repo.html_url; a.target = '_blank'; a.rel = 'noopener';
+      const about = repo.description || known.get(repo.name) || (repo.fork ? 'Fork' : '');
+      a.append(el('b', repo.name), el('span', about), el('em', repo.language || ''), el('i', '↗'));
+      li.append(a); return li;
+    });
+    items.slice(8).forEach(li => { li.hidden = true; });
+    list.replaceChildren(...items);
+    $('#repo-note').textContent = repos.length + ' public repositories, most recently updated first.';
+    if (items.length > 8) {
+      const more = el('button', 'Show all ' + items.length);
+      more.className = 'btn';
+      more.addEventListener('click', () => { items.forEach(li => { li.hidden = false; }); more.remove(); });
+      list.after(more);
     }
-  }
-  segments.sort((a, b) => b[2] - a[2]);
-  context.lineWidth = .85;
-  for (const [a, b, depth] of segments) {
-    const light = Math.max(0, Math.min(1, .58 - depth * .19));
-    context.strokeStyle = 'rgba(' + Math.round(85 + light * 100) + ',' + Math.round(140 + light * 90) + ',255,' + (.28 + light * .68) + ')';
-    context.beginPath(); context.moveTo(a[0], a[1]); context.lineTo(b[0], b[1]); context.stroke();
-  }
+  })
+  .catch(() => {});
+
+// Rotating wireframe torus knot.
+const canvas = $('#knot'), ctx = canvas.getContext('2d');
+function draw(time) {
+  const w = canvas.clientWidth, h = canvas.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
+  if (canvas.width !== Math.round(w * d) || canvas.height !== Math.round(h * d)) { canvas.width = w * d; canvas.height = h * d; }
+  ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, w, h);
+  const turn = time * .00025, scale = Math.min(w / 6, h / 5);
+  const point = (t, v) => {
+    const r = 1.6 + .5 * Math.cos(3 * t), tube = .42;
+    const x = (r + tube * Math.cos(v)) * Math.cos(2 * t), y = (r + tube * Math.cos(v)) * Math.sin(2 * t), z = .5 * Math.sin(3 * t) + tube * Math.sin(v);
+    const x2 = x * Math.cos(turn) + z * Math.sin(turn), z2 = z * Math.cos(turn) - x * Math.sin(turn);
+    const y2 = y * .86 - z2 * .5, p = 7 / (7 + y * .5 + z2 * .86);
+    return [w / 2 + x2 * scale * p, h / 2 + y2 * scale * p];
+  };
+  const line = (n, f) => { ctx.beginPath(); for (let i = 0; i <= n; i++) ctx.lineTo(...f(i / n * Math.PI * 2)); ctx.stroke(); };
+  ctx.lineWidth = .8; ctx.strokeStyle = '#0b4fd1';
+  for (let j = 0; j < 9; j++) line(220, t => point(t, j / 9 * Math.PI * 2));
+  for (let i = 0; i < 90; i++) line(12, v => point(i / 90 * Math.PI * 2, v));
 }
-let last = 0;
-function animate(time) {
-  if (visible && !reducedMotion.matches && time - last > 32) { draw(time); last = time; }
-  frame = requestAnimationFrame(animate);
+if (calm) { draw(0); addEventListener('resize', () => draw(0)); }
+else {
+  let visible = true;
+  new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(canvas);
+  (function loop(t) { if (visible) draw(t); requestAnimationFrame(loop); })(0);
 }
-new ResizeObserver(resizeCanvas).observe(canvas);
-new IntersectionObserver(entries => { visible = entries[0].isIntersecting; }).observe(canvas);
-resizeCanvas();
-frame = requestAnimationFrame(animate);
